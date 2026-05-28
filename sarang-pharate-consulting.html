@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sarang Pharate · GTM & Marketing Consultant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --chai-orange: #F97316;
+  --chai-dark: #0F0F0F;
+  --chai-cream: #FAF7F2;
+  --chai-warm: #FEF3E2;
+  --chai-text: #1A1A1A;
+  --chai-muted: #6B6B6B;
+  --chai-border: rgba(0,0,0,0.08);
+  --chai-accent: #7C3AED;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--chai-cream);
+  color: var(--chai-text);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 0 2rem;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(250,247,242,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--chai-border);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--chai-text);
+  text-decoration: none;
+}
+.nav-dot {
+  width: 8px; height: 8px;
+  background: var(--chai-orange);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:0.6;transform:scale(1.3)}
+}
+.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links a {
+  font-size: 14px; font-weight: 400; color: var(--chai-muted);
+  text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--chai-text); }
+.nav-cta {
+  background: var(--chai-orange) !important;
+  color: #fff !important;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-weight: 500 !important;
+  transition: opacity 0.2s !important;
+}
+.nav-cta:hover { opacity: 0.9; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 100px 2rem 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -100px; right: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -80px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--chai-warm);
+  border: 1px solid rgba(249,115,22,0.3);
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 13px; color: var(--chai-orange); font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  line-height: 1.1;
+  color: var(--chai-text);
+  margin-bottom: 1.5rem;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--chai-orange);
+}
+.hero-sub {
+  font-size: 17px; line-height: 1.7; color: var(--chai-muted);
+  margin-bottom: 2rem; max-width: 480px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--chai-text);
+  color: #fff;
+  padding: 14px 28px; border-radius: 8px;
+  font-size: 15px; font-weight: 500;
+  text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+.btn-orange {
+  background: var(--chai-orange); color: #fff;
+}
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1.5px solid var(--chai-border);
+  color: var(--chai-text);
+  padding: 14px 28px; border-radius: 8px;
+  font-size: 15px; font-weight: 500;
+  text-decoration: none; transition: border-color 0.2s, background 0.2s;
+}
+.btn-ghost:hover { border-color: var(--chai-text); background: rgba(0,0,0,0.03); }
+
+.hero-card {
+  background: #fff;
+  border: 1px solid var(--chai-border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.06);
+  animation: floatCard 4s ease-in-out infinite;
+}
+@keyframes floatCard {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+.avatar-row {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 1.5rem;
+}
+.avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--chai-orange), #FBBF24);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px; color: #fff;
+}
+.avatar-name { font-weight: 500; font-size: 16px; }
+.avatar-role { font-size: 13px; color: var(--chai-muted); }
+.stat-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 1.5rem;
+}
+.stat-box {
+  background: var(--chai-cream);
+  border-radius: 10px; padding: 12px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; color: var(--chai-text); margin-bottom: 2px;
+}
+.stat-lbl { font-size: 11px; color: var(--chai-muted); }
+.tool-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-chip {
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 20px;
+  background: var(--chai-warm);
+  color: #c2590a;
+  border: 1px solid rgba(249,115,22,0.2);
+}
+
+/* SECTION SHARED */
+section { padding: 80px 2rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; letter-spacing: 0.1em;
+  color: var(--chai-orange); text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.2; margin-bottom: 1rem;
+}
+.section-sub {
+  font-size: 16px; color: var(--chai-muted);
+  max-width: 540px; line-height: 1.7;
+}
+
+/* SERVICES */
+.services-bg { background: #fff; }
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1px; margin-top: 3rem;
+  border: 1px solid var(--chai-border);
+  border-radius: 16px; overflow: hidden;
+}
+.service-card {
+  padding: 1.75rem;
+  background: #fff;
+  border-right: 1px solid var(--chai-border);
+  border-bottom: 1px solid var(--chai-border);
+  transition: background 0.2s;
+  position: relative; overflow: hidden;
+}
+.service-card:hover { background: var(--chai-cream); }
+.service-card::before {
+  content: attr(data-num);
+  position: absolute; top: 1.25rem; right: 1.25rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--chai-border);
+  color: rgba(0,0,0,0.12);
+}
+.svc-icon {
+  width: 40px; height: 40px;
+  background: var(--chai-warm);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 1rem;
+}
+.svc-title {
+  font-weight: 600; font-size: 15px;
+  margin-bottom: 0.6rem; line-height: 1.3;
+}
+.svc-desc { font-size: 13px; color: var(--chai-muted); line-height: 1.6; margin-bottom: 1rem; }
+.svc-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.svc-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 5px;
+  background: var(--chai-cream); color: var(--chai-muted);
+  border: 1px solid var(--chai-border);
+}
+
+/* STARTUPS */
+.startups-bg { background: var(--chai-dark); color: #fff; }
+.startups-bg .section-title { color: #fff; }
+.startups-bg .section-sub { color: rgba(255,255,255,0.55); }
+.startups-bg .label { color: var(--chai-orange); }
+.startup-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px; margin-top: 3rem;
+}
+.startup-item {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 1.25rem 1rem;
+  text-align: center; transition: background 0.2s, border-color 0.2s;
+  cursor: default;
+}
+.startup-item:hover { background: rgba(249,115,22,0.12); border-color: rgba(249,115,22,0.4); }
+.startup-emoji { font-size: 28px; margin-bottom: 8px; }
+.startup-name { font-size: 14px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+.startup-sector { font-size: 11px; color: rgba(255,255,255,0.45); }
+
+/* CERTIFICATIONS */
+.certs-bg { background: var(--chai-cream); }
+.certs-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px; margin-top: 3rem;
+}
+.cert-card {
+  background: #fff;
+  border: 1px solid var(--chai-border);
+  border-radius: 12px; padding: 1.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cert-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+.cert-logo {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 1rem;
+}
+.cert-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; line-height: 1.3; }
+.cert-issuer { font-size: 12px; color: var(--chai-muted); margin-bottom: 8px; }
+.cert-year {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; padding: 3px 8px;
+  background: var(--chai-warm);
+  color: var(--chai-orange);
+  border-radius: 5px;
+}
+
+/* CONTACT */
+.contact-bg { background: #fff; }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; margin-top: 3rem; align-items: start;
+}
+.contact-info-list { display: flex; flex-direction: column; gap: 16px; margin-top: 1.5rem; }
+.contact-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  background: var(--chai-cream);
+  border-radius: 10px;
+  text-decoration: none; color: var(--chai-text);
+  transition: background 0.2s;
+}
+.contact-item:hover { background: var(--chai-warm); }
+.contact-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.contact-label { font-size: 12px; color: var(--chai-muted); margin-bottom: 2px; }
+.contact-val { font-size: 14px; font-weight: 500; }
+
+.social-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 1.5rem;
+}
+.social-card {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--chai-border);
+  border-radius: 10px;
+  text-decoration: none; color: var(--chai-text);
+  font-size: 14px; font-weight: 500;
+  transition: border-color 0.2s, background 0.2s;
+}
+.social-card:hover { border-color: var(--chai-orange); background: var(--chai-warm); }
+.social-ic { font-size: 20px; }
+
+/* CTA BANNER */
+.cta-banner {
+  background: var(--chai-orange);
+  padding: 60px 2rem;
+  text-align: center;
+}
+.cta-banner h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: #fff; margin-bottom: 1rem;
+}
+.cta-banner p { color: rgba(255,255,255,0.8); font-size: 17px; margin-bottom: 2rem; }
+.cta-banner .btn-white {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff; color: var(--chai-orange);
+  padding: 16px 36px; border-radius: 8px;
+  font-size: 16px; font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta-banner .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+/* FOOTER */
+footer {
+  background: var(--chai-dark);
+  color: rgba(255,255,255,0.5);
+  padding: 2rem;
+  text-align: center;
+  font-size: 13px;
+}
+footer a { color: var(--chai-orange); text-decoration: none; }
+footer strong { color: #fff; }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--chai-border); max-width: 1100px; margin: 0 auto; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .social-grid { grid-template-columns: 1fr; }
+}
+
+/* ANIMATIONS */
+.fade-up {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-dot"></div>
+    Sarang Pharate
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#startups">Portfolio</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+    <a href="mailto:sarangpharate@hotmail.com" class="nav-cta">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <div class="nav-dot"></div>
+        Available for Consulting · Pune, India
+      </div>
+      <h1>GTM & Marketing <em>Operations</em> Expert</h1>
+      <p class="hero-sub">10+ years driving B2B, SaaS, and fintech growth through data-driven campaigns, AI-powered automation, and end-to-end go-to-market strategy.</p>
+      <div class="hero-actions">
+        <a href="mailto:sarangpharate@hotmail.com" class="btn-primary btn-orange">
+          ✉ Let's Work Together
+        </a>
+        <a href="#services" class="btn-ghost">View Services ↓</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="avatar-row">
+        <div class="avatar">SP</div>
+        <div>
+          <div class="avatar-name">Sarang Pharate</div>
+          <div class="avatar-role">Marketing Ops & GTM Consultant</div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num">10+</div>
+          <div class="stat-lbl">Years Exp.</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">8+</div>
+          <div class="stat-lbl">Startups</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">6</div>
+          <div class="stat-lbl">Certs</div>
+        </div>
+      </div>
+      <div class="tool-chips">
+        <span class="tool-chip">HubSpot</span>
+        <span class="tool-chip">Salesforce MC</span>
+        <span class="tool-chip">GA4</span>
+        <span class="tool-chip">AI/LLM</span>
+        <span class="tool-chip">SEO & AEO</span>
+        <span class="tool-chip">SQL</span>
+        <span class="tool-chip">Clay</span>
+        <span class="tool-chip">Apollo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="section-inner">
+    <div class="fade-up">
+      <p class="label">What I offer</p>
+      <h2 class="section-title">10 GTM & Marketing<br>Consulting Services</h2>
+      <p class="section-sub">From strategy to execution — I help B2B and SaaS companies build scalable marketing engines.</p>
+    </div>
+    <div class="services-grid fade-up">
+
+      <div class="service-card" data-num="01">
+        <div class="svc-icon">🚀</div>
+        <div class="svc-title">Go-to-Market Strategy & Launch Planning</div>
+        <p class="svc-desc">End-to-end GTM planning — ICP definition, buyer personas, messaging framework, channel mix, and a launch playbook tailored for B2B, SaaS, and fintech.</p>
+        <div class="svc-tags"><span class="svc-tag">ICP & Personas</span><span class="svc-tag">Launch Playbook</span><span class="svc-tag">Messaging</span></div>
+      </div>
+
+      <div class="service-card" data-num="02">
+        <div class="svc-icon">⚙️</div>
+        <div class="svc-title">Marketing Automation & CRM Setup</div>
+        <p class="svc-desc">Full HubSpot or Salesforce Marketing Cloud implementation — lead capture, nurturing workflows, automated journeys, and CRM hygiene for scale.</p>
+        <div class="svc-tags"><span class="svc-tag">HubSpot</span><span class="svc-tag">SFMC</span><span class="svc-tag">Lead Nurturing</span></div>
+      </div>
+
+      <div class="service-card" data-num="03">
+        <div class="svc-icon">📈</div>
+        <div class="svc-title">Demand Generation & Pipeline Building</div>
+        <p class="svc-desc">Multi-channel demand gen across email, paid, content, and outbound with SQL-based segmentation, lead scoring, and pipeline-to-revenue attribution.</p>
+        <div class="svc-tags"><span class="svc-tag">Lead Scoring</span><span class="svc-tag">Pipeline</span><span class="svc-tag">Attribution</span></div>
+      </div>
+
+      <div class="service-card" data-num="04">
+        <div class="svc-icon">🤖</div>
+        <div class="svc-title">AI-Powered Marketing Workflows</div>
+        <p class="svc-desc">LLM-assisted content generation, AI-driven segmentation, and automated experimentation. Includes AEO and GEO for search visibility across AI tools.</p>
+        <div class="svc-tags"><span class="svc-tag">LLM Optimisation</span><span class="svc-tag">AEO & GEO</span><span class="svc-tag">Gen AI</span></div>
+      </div>
+
+      <div class="service-card" data-num="05">
+        <div class="svc-icon">✉️</div>
+        <div class="svc-title">Email & Multi-Channel Campaign Management</div>
+        <p class="svc-desc">Strategy, design, and execution of email campaigns with A/B testing. Covers push notifications, web personalisation, and lifecycle campaigns for onboarding and retention.</p>
+        <div class="svc-tags"><span class="svc-tag">A/B Testing</span><span class="svc-tag">Lifecycle</span><span class="svc-tag">Retention</span></div>
+      </div>
+
+      <div class="service-card" data-num="06">
+        <div class="svc-icon">🔍</div>
+        <div class="svc-title">SEO, Content Strategy & Inbound Marketing</div>
+        <p class="svc-desc">Keyword research, on-page SEO, AI-content optimisation, and editorial calendar management. Builds sustainable inbound pipelines via thought leadership and product discovery content.</p>
+        <div class="svc-tags"><span class="svc-tag">SEO</span><span class="svc-tag">Content Strategy</span><span class="svc-tag">Inbound</span></div>
+      </div>
+
+      <div class="service-card" data-num="07">
+        <div class="svc-icon">📊</div>
+        <div class="svc-title">Marketing Analytics & Performance Dashboards</div>
+        <p class="svc-desc">GA4 setup, custom reporting, and campaign attribution models. Build executive dashboards connecting marketing spend to revenue with CAC, LTV, and channel ROI metrics.</p>
+        <div class="svc-tags"><span class="svc-tag">GA4</span><span class="svc-tag">SQL Reporting</span><span class="svc-tag">ROI Tracking</span></div>
+      </div>
+
+      <div class="service-card" data-num="08">
+        <div class="svc-icon">🤝</div>
+        <div class="svc-title">Sales Enablement & GTM Alignment</div>
+        <p class="svc-desc">Battle cards, product decks, objection-handling guides, and competitive positioning. Align sales and marketing on ICP, lead qualification, and handoff workflows.</p>
+        <div class="svc-tags"><span class="svc-tag">Battle Cards</span><span class="svc-tag">Sales Alignment</span><span class="svc-tag">Positioning</span></div>
+      </div>
+
+      <div class="service-card" data-num="09">
+        <div class="svc-icon">🌱</div>
+        <div class="svc-title">Startup GTM Advisory & Growth Sprints</div>
+        <p class="svc-desc">Hands-on advisory for early-stage startups — from zero to first 1,000 customers. Proven across AgniSolar, Zogato, Coreco, ChaiBuilder, KissanServ, and MSG91.</p>
+        <div class="svc-tags"><span class="svc-tag">Startup GTM</span><span class="svc-tag">Growth Sprints</span><span class="svc-tag">0→1 Playbooks</span></div>
+      </div>
+
+      <div class="service-card" data-num="10">
+        <div class="svc-icon">🎯</div>
+        <div class="svc-title">Audience Segmentation & Personalisation</div>
+        <p class="svc-desc">Behaviour-based segmentation using Data Cloud, CRM data extensions, and SQL. Unified customer profiles for hyper-personalised campaigns at scale across email, web, and push.</p>
+        <div class="svc-tags"><span class="svc-tag">Segmentation</span><span class="svc-tag">Data Cloud</span><span class="svc-tag">Personalisation</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STARTUPS PORTFOLIO -->
+<section class="startups-bg" id="startups">
+  <div class="section-inner">
+    <div class="fade-up">
+      <p class="label">Portfolio · Startups worked with</p>
+      <h2 class="section-title">Hands-on Growth<br>Across 8 Startups</h2>
+      <p class="section-sub">From agri-tech to SaaS to energy — I've built GTM engines for startups at the zero-to-one stage and beyond.</p>
+    </div>
+    <div class="startup-grid fade-up">
+      <div class="startup-item">
+        <div class="startup-emoji">⚡</div>
+        <div class="startup-name">AgniSolar</div>
+        <div class="startup-sector">Clean Energy</div>
+      </div>
+      <div class="startup-item">
+        <div class="startup-emoji">🍽</div>
+        <div class="startup-name">Zogato</div>
+        <div class="startup-sector">Food Tech</div>
+      </div>
+      <div class="startup-item">
+        <div class="startup-emoji">🔧</div>
+        <div class="startup-name">Coreco Technologies</div>
+        <div class="startup-sector">IT Services</div>
+      </div>
+      <div class="startup-item">
+        <div class="startup-emoji">🧱</div>
+        <div class="startup-name">ChaiBuilder</div>
+        <div class="startup-sector">Open-Source SaaS</div>
+      </div>
+      <div class="startup-item">
+        <div class="startup-emoji">🌾</div>
+        <div class="startup-name">KissanServ</div>
+        <div class="startup-sector">Agri-Tech</div>
+      </div>
+      <div class="startup-item">
+        <div class="startup-emoji">💬</div>
+        <div class="startup-name">MSG91</div>
+        <div class="startup-sector">CPaaS / Messaging</div>
+      </div>
+      <div class="startup-item">
+        <div class="startup-emoji">📊</div>
+        <div class="startup-name">ChiStats Labs</div>
+        <div class="startup-sector">AI Analytics</div>
+      </div>
+      <div class="startup-item">
+        <div class="startup-emoji">🚛</div>
+        <div class="startup-name">TruckX Inc.</div>
+        <div class="startup-sector">Fleet Tech / SaaS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs-bg" id="certifications">
+  <div class="section-inner">
+    <div class="fade-up">
+      <p class="label">Credentials</p>
+      <h2 class="section-title">Certifications &<br>Education</h2>
+      <p class="section-sub">Industry certifications spanning marketing automation, data analytics, AI, and digital advertising.</p>
+    </div>
+    <div class="certs-grid fade-up">
+
+      <div class="cert-card">
+        <div class="cert-logo" style="background:#00A1E0;color:#fff">☁</div>
+        <div class="cert-name">Salesforce Marketing Cloud Administration</div>
+        <div class="cert-issuer">Salesforce</div>
+        <span class="cert-year">2024</span>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-logo" style="background:#F5F0FF;color:#7C3AED">🧠</div>
+        <div class="cert-name">Gen AI for Everyone</div>
+        <div class="cert-issuer">Fractal Analytics</div>
+        <span class="cert-year">2024</span>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-logo" style="background:#F0FFF4;color:#2F855A">📉</div>
+        <div class="cert-name">Data Analytics & Visualisation Virtual Experience</div>
+        <div class="cert-issuer">Accenture</div>
+        <span class="cert-year">2023</span>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-logo" style="background:#FFF5F0;color:#C05621">🔶</div>
+        <div class="cert-name">Inbound Marketing Certification</div>
+        <div class="cert-issuer">HubSpot Academy</div>
+        <span class="cert-year">2017</span>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-logo" style="background:#FFF0F6;color:#C2185B">📧</div>
+        <div class="cert-name">Email Marketing Certification</div>
+        <div class="cert-issuer">HubSpot Academy</div>
+        <span class="cert-year">2017</span>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-logo" style="background:#F0F4FF;color:#1A73E8">🎯</div>
+        <div class="cert-name">Google AdWords Certified</div>
+        <div class="cert-issuer">Google</div>
+        <span class="cert-year">2015</span>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-logo" style="background:#FFF5E0;color:#B7791F">🎓</div>
+        <div class="cert-name">MBA in Marketing</div>
+        <div class="cert-issuer">Sinhgad School of Management · Univ. of Pune</div>
+        <span class="cert-year">2012–2014</span>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-logo" style="background:#F0FFF4;color:#276749">🔬</div>
+        <div class="cert-name">B.Sc. Bioinformatics</div>
+        <div class="cert-issuer">MGMU Institute of Biosciences & Technology</div>
+        <span class="cert-year">2008–2011</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Ready to scale your GTM motion?</h2>
+  <p>Let's build a marketing engine that actually drives revenue — not just vanity metrics.</p>
+  <a href="mailto:sarangpharate@hotmail.com" class="btn-white">📩 Start the Conversation →</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-bg" id="contact">
+  <div class="section-inner">
+    <div class="fade-up">
+      <p class="label">Get in touch</p>
+      <h2 class="section-title">Contact Sarang</h2>
+      <p class="section-sub">Based in Pune, India. Available for remote consulting, advisory roles, and full-time marketing leadership.</p>
+    </div>
+    <div class="contact-grid fade-up">
+      <div>
+        <div class="contact-info-list">
+          <a href="mailto:sarangpharate@hotmail.com" class="contact-item">
+            <div class="contact-icon" style="background:#FFF0E6">📧</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val">sarangpharate@hotmail.com</div>
+            </div>
+          </a>
+          <a href="tel:+919763310310" class="contact-item">
+            <div class="contact-icon" style="background:#F0FFF4">📞</div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-val">+91 97633 10310</div>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="contact-icon" style="background:#F0F4FF">📍</div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-val">Manjri Greens, Hadapsar, Pune 412307</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="label" style="margin-bottom:0.75rem">Social media</p>
+        <div class="social-grid">
+          <a href="https://www.linkedin.com/in/pharatesarang/" target="_blank" class="social-card">
+            <span class="social-ic">💼</span> LinkedIn
+          </a>
+          <a href="https://twitter.com/sarangpharate" target="_blank" class="social-card">
+            <span class="social-ic">🐦</span> Twitter / X
+          </a>
+          <a href="https://github.com/sarangpharate" target="_blank" class="social-card">
+            <span class="social-ic">🐙</span> GitHub
+          </a>
+          <a href="https://www.instagram.com/sarangpharate" target="_blank" class="social-card">
+            <span class="social-ic">📸</span> Instagram
+          </a>
+          <a href="https://wa.me/919763310310" target="_blank" class="social-card">
+            <span class="social-ic">💬</span> WhatsApp
+          </a>
+          <a href="https://www.chaibuilder.com/" target="_blank" class="social-card">
+            <span class="social-ic">🧱</span> ChaiBuilder
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:6px">
+    <strong>Sarang Pharate</strong> · GTM & Marketing Operations Consultant · Pune, India
+  </p>
+  <p>
+    Built with <a href="https://www.chaibuilder.com/" target="_blank">ChaiBuilder</a> ·
+    <a href="mailto:sarangpharate@hotmail.com">sarangpharate@hotmail.com</a> ·
+    © 2026 All rights reserved
+  </p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
